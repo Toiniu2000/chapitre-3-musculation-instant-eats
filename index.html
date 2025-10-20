@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapitre 3 — Tendances Réseaux : Muscu & Vérité (Rouge / Noir / Or)</title>
+<meta name="description" content="Chapitre 3 massif : vérités et mythes des tendances muscu sur réseaux. Design rouge/noir/or, graphiques, quiz et outil d'état journalier.">
+<style>
+:root{
+  --bg:#070608;
+  --panel:#0b0b0c;
+  --muted:#b1b5b8;
+  --red:#ff3b3b;
+  --darkred:#8b0000;
+  --gold:#d4af37;
+  --glass: rgba(255,255,255,0.02);
+  --radius:12px;
+  --maxw:1250px;
+  --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--ui);
+  background:
+    radial-gradient(800px 300px at 8% 8%, rgba(212,175,55,0.02), transparent 6%),
+    linear-gradient(180deg,var(--bg),#0a0a0b 60%);
+  color:#f3f3f3;
+  padding:20px;
+}
+.container{
+  max-width:var(--maxw);
+  margin:0 auto;
+  border-radius:14px;
+  padding:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 24px 80px rgba(0,0,0,0.7);
+}
+
+/* header */
+.header{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.logo{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--darkred),var(--red));display:flex;align-items:center;justify-content:center;color:#0a0a0b;font-weight:900;font-size:26px;box-shadow:0 12px 30px rgba(255,59,59,0.06)}
+.header .title h1{font-size:22px}
+.header .title p{color:var(--muted);margin-top:6px;font-size:13px}
+
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 380px;gap:16px}
+@media (max-width:1040px){ .grid{grid-template-columns:1fr} }
+
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);margin-bottom:12px}
+.h2{color:var(--gold);font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);line-height:1.5;font-size:14px}
+
+/* nav */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.nav button{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:var(--muted);cursor:pointer}
+.nav button.active{background:linear-gradient(90deg,var(--red),var(--darkred));color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(139,0,0,0.18)}
+
+/* content blocks */
+.section{margin-bottom:10px}
+.text p{margin:8px 0;color:#efecec;line-height:1.6}
+.small{color:var(--muted);font-size:13px}
+
+/* myth boxes */
+.myth{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);margin-bottom:8px}
+.myth .badge{width:54px;height:54px;border-radius:8px;background:linear-gradient(180deg,var(--red),#ff7f7f);display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a0a0a}
+.myth.true .badge{background:linear-gradient(180deg,var(--gold),#ffd87a);color:#061018}
+.myth .txt h3{margin:0;font-size:15px}
+.myth .txt p{margin-top:6px;color:var(--muted);font-size:13px}
+
+/* charts */
+.charts{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.chart{flex:1;min-width:260px;border-radius:10px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+.chart h4{margin:0;color:var(--red);font-weight:800;font-size:14px}
+.chart svg{width:100%;height:220px;display:block;margin-top:10px}
+
+/* quiz */
+.quiz .question{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);margin-bottom:8px;background:rgba(0,0,0,0.02)}
+.qtext{font-weight:800;color:#fff;margin-bottom:8px}
+.answers{display:flex;gap:8px;flex-wrap:wrap}
+.ans-btn{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);cursor:pointer}
+.ans-btn.correct{background:linear-gradient(90deg,var(--gold),#f2d88a);color:#071018;font-weight:800}
+.ans-btn.wrong{background:linear-gradient(90deg,#ff6b6b,#ff9a9a);color:#301212}
+
+/* mental tool */
+.tool .gauges{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.gauge{flex:1;min-width:100px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02);text-align:center}
+.gauge .label{color:var(--muted);font-size:13px}
+.gauge .val{font-weight:800;color:var(--gold);font-size:20px;margin-top:6px}
+.progress{width:100%;height:12px;border-radius:8px;background:rgba(255,255,255,0.03);overflow:hidden;margin-top:8px}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--darkred));width:0%}
+
+/* plan */
+.plan{padding:10px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+.plan h3{margin:0 0 8px 0;color:var(--red)}
+.plan ul{margin-left:18px;color:var(--muted);line-height:1.6}
+
+/* footer */
+.footer{margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+
+/* tiny animations */
+@keyframes glow {0%{box-shadow:0 0 6px rgba(212,175,55,0.06)}50%{box-shadow:0 0 24px rgba(212,175,55,0.12)}100%{box-shadow:0 0 6px rgba(212,175,55,0.06)}}
+.logo{animation:glow 3s infinite ease-in-out}
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="chap3-title">
+    <header class="header">
+      <div class="logo">IE</div>
+      <div class="title">
+        <h1 id="chap3-title">Chapitre 3 — Tendances Réseaux : Muscu & Vérité</h1>
+        <p class="small">Rouge / Noir / Or — Analyse massive des tendances muscu sur réseaux : ce qui marche, ce qui vend, et ce qui te fait perdre du temps.</p>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Navigation chapitre">
+      <button class="active" data-panel="overview">Vue d'ensemble</button>
+      <button data-panel="deep">Démontage des mythes</button>
+      <button data-panel="science">Science expliquée</button>
+      <button data-panel="charts">Graphiques long terme</button>
+      <button data-panel="quiz">Quiz final</button>
+      <button data-panel="tools">Outils</button>
+    </nav>
+
+    <div class="grid">
+      <main>
+
+        <!-- OVERVIEW -->
+        <section class="card section" data-panel="overview">
+          <div class="h2">Résumé — Ce chapitre en 60 secondes</div>
+          <p class="lead">Les réseaux mélangent spectacle et savoir. Ici on trie : on explique ce qui est scientifiquement plausible, ce qui est marketing et ce qui est dangereux. Tu repars avec des règles simples, des graphiques sur résultats long terme et un plan pour publier du contenu fiable.</p>
+
+          <div style="margin-top:12px" class="section text">
+            <h3 style="color:var(--red)">Règles rapides (à retenir)</h3>
+            <p>1) La surcharge progressive est la clé pour prendre du muscle. Rien ne la remplace.  
+            2) Les formats courts font du reach, pas de l'enseignement. Combine formats pour captiver puis convertir.  
+            3) Protéines + sommeil > 90% des compléments. La créatine aide vraiment. Les brûleurs ? Marketing.  
+            4) Mesure : forces composés + photos + tours. Stop au culte du chiffre sur la balance.</p>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <div class="h2">Pourquoi ce chapitre est différent</div>
+            <p class="small">Parce que tu veux du concret. Pas des promesses. Chaque mythe démonté contient : verdict, pourquoi, preuve pratique, et plan d'action. Tu pourras réutiliser ces blocs pour ton contenu.</p>
+          </div>
+        </section>
+
+        <!-- DEEP -->
+        <section class="card section" data-panel="deep" style="display:none">
+          <div class="h2">Démontage des mythes — Top tendances TikTok / Reels</div>
+
+          <!-- Myth 1 -->
+          <div class="myth true">
+            <div class="badge">✔</div>
+            <div class="txt">
+              <h3>Protéine post-workout = essentiel</h3>
+              <p>Verdict : <strong>VRAI (pratique)</strong>. Si tu n'as pas de repas riche en protéines dans les 2 heures, une portion de 20–40 g est utile. Mais l'important, c'est l'apport total journalier.</p>
+              <p class="small">Plan d'action rapide : vise 1.6–2.2 g/kg/jour, répartis sur 3–4 prises. Ne transforme pas la protéine en excuse pour négliger la nourriture réelle.</p>
+            </div>
+          </div>
+
+          <!-- Myth 2 -->
+          <div class="myth">
+            <div class="badge">✖</div>
+            <div class="txt">
+              <h3>Faire 20 minutes de HIIT brûle la graisse abdominale localement</h3>
+              <p>Verdict : <strong>FAUX</strong>. Le corps ne sélectionne pas l'endroit de perte. HIIT augmente la dépense et la sensibilité à l'insuline, utile pour la perte globale, pas pour "fondre le ventre" spécifiquement.</p>
+              <p class="small">Plan : utilise HIIT pour performance & temps, mais combine avec déficit calorique contrôlé pour perdre du gras.</p>
+            </div>
+          </div>
+
+          <!-- Myth 3 -->
+          <div class="myth">
+            <div class="badge">✖</div>
+            <div class="txt">
+              <h3>Des sets ultra-longs et 1000 reps donnent du muscle</h3>
+              <p>Verdict : <strong>FAUX</strong>. L'hypertrophie a besoin de tension mécanique et progression. Beaucoup de répétitions sans charge progressive n'amène pas la même hypertrophie.</p>
+              <p class="small">Plan : vise des plages de reps adaptées (6–12 pour masse, 3–6 pour force) et augmente la charge progressivement.</p>
+            </div>
+          </div>
+
+          <!-- Myth 4 -->
+          <div class="myth true">
+            <div class="badge">✔</div>
+            <div class="txt">
+              <h3>Le sommeil affecte la croissance et la récupération</h3>
+              <p>Verdict : <strong>VRAI</strong>. Le sommeil régule la synthèse protéique et l'hormone de croissance. Sans sommeil, la progression ralentit.</p>
+              <p class="small">Plan : vise 7–9 h; priorise qualité (même heure de coucher, réduire écran avant sommeil).</p>
+            </div>
+          </div>
+
+          <!-- Myth 5 -->
+          <div class="myth">
+            <div class="badge">✖</div>
+            <div class="txt">
+              <h3>Les compléments brûleurs sont la solution rapide</h3>
+              <p>Verdict : <strong>FAUX (surtout marketing)</strong>. Certains ingrédients donnent un léger boost métabolique, mais l'effet global est faible comparé à l'alimentation et l'activité.</p>
+              <p class="small">Plan : priorise protéine, créatine, vitamines si carences. Les brûleurs = accessoire, pas base.</p>
+            </div>
+          </div>
+
+          <!-- More myths - elongated content -->
+          <div style="margin-top:10px" class="text">
+            <h3 style="color:var(--red)">Autres mythes fréquents (résumés)</h3>
+            <p>- "Pas de douleur, pas de gain" : non. Douleur aiguë = signe de blessure. DOMS (raideur) n'est pas un indicateur fiable de croissance.  
+            - "Le stretching avant force diminue la performance" : statégies ; échauffement dynamique > long étirement statique avant sets lourds.  
+            - "Tous les influenceurs pro sont naturels" : impossible à affirmer ; prudence avant d'imiter charges/proportions.</p>
+            <p class="small">Ces éléments te donnent des lignes directrices pour juger une vidéo : preuves, sens physiologique, plausibilité et testabilité.</p>
+          </div>
+        </section>
+
+        <!-- SCIENCE -->
+        <section class="card section" data-panel="science" style="display:none">
+          <div class="h2">Science expliquée — Ce que tu dois vraiment comprendre</div>
+
+          <div class="text">
+            <p><strong>1) Surcharge progressive</strong> : la croissance musculaire est causée par une combinaison de tension mécanique, stress métabolique, et dégâts musculaires réparés par synthèse protéique. Augmenter progressivement la charge, le volume ou la fréquence est le facteur le plus robuste.</p>
+
+            <p><strong>2) Nutrition</strong> : les calories déterminent le contexte (déficit vs surplus). Le surplus modéré + protéines adéquates permettent de prendre du muscle avec un minimum de graisse. Les macros importent ; les micro-nutriments aussi pour la santé et la récupération.</p>
+
+            <p><strong>3) Récupération & sommeil</strong> : sans sommeil, la réponse anabolique diminue. La récupération n'est pas "passive" : alimentation, sommeil, gestion du stress, régénération et charge planifiée sont toutes nécessaires.</p>
+
+            <p><strong>4) Spécificité du stimulus</strong> : l'adaptation est spécifique. Si tu veux du 1RM plus élevé, priorise force. Si tu veux hypertrophie, structure le volume et la période d'effort. Les tendances "prêt à l'emploi" manquent souvent de spécificité.</p>
+
+            <p class="small">Traduit en action : écris un plan simple, mesure deux paramètres (charge principale & tour), ajuste toutes les 2–4 semaines.</p>
+          </div>
+
+          <div style="margin-top:10px" class="card">
+            <h4 style="color:var(--red)">Caveats pratiques</h4>
+            <p class="small">- Les gens réagissent différemment — individualise.  
+            - Le marketing exagère résultats & vitesse.  
+            - Ne confonds pas esthétique d'écran et réalité physiologique. Utilise la preuve, pas l'émotion.</p>
+          </div>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="card section" data-panel="charts" style="display:none">
+          <div class="h2">Graphiques — Reach vs Valeur et Résultats Long Terme</div>
+          <p class="small">Les graphiques illustrent : 1) quels formats ont le plus de reach, 2) l'engagement vs qualité, 3) la proportion vrai/faux dans un échantillon.</p>
+
+          <div class="charts">
+            <div class="chart" id="reachChart">
+              <h4>Reach par format (est.)</h4>
+              <svg viewBox="0 0 520 220" preserveAspectRatio="none" id="svgReach"></svg>
+              <div class="small" style="margin-top:8px">Reels / Shorts | Carrousels | Lives | Textes | YouTube long</div>
+            </div>
+
+            <div class="chart" id="qualityChart">
+              <h4>Engagement vs qualité</h4>
+              <svg viewBox="0 0 320 220" preserveAspectRatio="none" id="svgQuality"></svg>
+              <div class="small" style="margin-top:8px">Plus d'engagement n'implique pas meilleure qualité.</div>
+            </div>
+
+            <div class="chart" id="truthChart">
+              <h4>Proportion vrai / faux / nuancé (échantillon)</h4>
+              <svg viewBox="0 0 180 180" id="svgTruth"></svg>
+              <div class="small" style="margin-top:8px">Données illustratives — synthèse d'observation.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="small">Passe la souris sur les graphiques pour voir valeurs. Les chiffres sont des synthèses estimées pour te donner une idée du paysage.</div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="card section" data-panel="quiz" style="display:none">
+          <div class="h2">Quiz final — Vérifie que t'as retenu l'essentiel</div>
+          <p class="small">5 questions. Feedback immédiat et court résumé.</p>
+
+          <div id="quizArea" class="quiz" style="margin-top:12px"></div>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button id="submitQuiz" class="ans-btn" style="background:linear-gradient(90deg,var(--red),var(--darkred));color:#fff;font-weight:800">Soumettre</button>
+            <button id="resetQuiz" class="ans-btn">Réinitialiser</button>
+          </div>
+
+          <div id="quizResult" style="margin-top:10px" class="small"></div>
+        </section>
+
+        <!-- TOOLS -->
+        <section class="card section" data-panel="tools" style="display:none">
+          <div class="h2">Outils & Templates</div>
+          <p class="small">Export des graphiques (PNG), modèle de script pour vidéo, templates de posts, et checklist actionnable.</p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button id="exportPNG" class="nav">Exporter PNG (graphiques)</button>
+            <button id="copyScript" class="nav">Copier script post</button>
+            <button id="downloadCSV" class="nav">Exporter données CSV</button>
+          </div>
+
+          <div style="margin-top:10px" class="small">Note : l'export PNG ici déclenche la génération client-side. Si le navigateur bloque, fais un screenshot ou demande le pack d'images.</div>
+        </section>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="card">
+          <div class="h2">Outil : État du jour</div>
+          <div class="tool">
+            <div class="small">Renseigne ton état pour obtenir un micro-plan journalier.</div>
+            <div style="margin-top:10px">
+              <label class="small">Motivation (0–10)</label>
+              <input id="mMot" type="range" min="0" max="10" value="6" style="width:100%">
+              <div id="mMotVal" class="small">6 / 10</div>
+
+              <label style="margin-top:8px" class="small">Fatigue (0–10)</label>
+              <input id="mFat" type="range" min="0" max="10" value="3" style="width:100%">
+              <div id="mFatVal" class="small">3 / 10</div>
+
+              <label style="margin-top:8px" class="small">Énergie (0–10)</label>
+              <input id="mEng" type="range" min="0" max="10" value="7" style="width:100%">
+              <div id="mEngVal" class="small">7 / 10</div>
+
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button id="applyState" class="nav" style="background:linear-gradient(90deg,var(--red),var(--darkred));color:white">Générer mini-plan</button>
+                <button id="resetState" class="nav">Reset</button>
+              </div>
+            </div>
+
+            <div id="miniPlan" style="margin-top:12px" class="plan">
+              <h3>Mini-plan du jour</h3>
+              <div id="miniPlanBody" class="small">Aucun plan généré — renseigne l'état et clique "Générer".</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="h2">Checklist rapide</div>
+          <ul class="small" style="margin-top:8px;line-height:1.6">
+            <li>Sac prêt la veille</li>
+            <li>1 rappel calendrier 1h avant</li>
+            <li>Protéines + sommeil comme priorité</li>
+            <li>Mesure les composés chaque 4 semaines</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="h2">Export / Contact</div>
+          <div class="small">support@instant-eats.example (exemple). Demande PNG ou PDF pour classes.</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer small">Instant Eats • Chapitre 3 — Muscu & Vérité • Rouge/Noir/Or • ©2025</div>
+  </div>
+
+<script>
+/* ===========================================
+   JAVASCRIPT - contenu riche & interactions
+   =========================================== */
+
+/* Utility */
+function el(q){return document.querySelector(q)}
+function els(q){return Array.from(document.querySelectorAll(q))}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+
+/* NAV PANELS */
+els('.nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    els('.nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = btn.dataset.panel;
+    // hide all
+    els('[data-panel]').forEach(p => p.style.display = (p.dataset.panel === panel) ? '' : 'none');
+    // scroll top
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ------------------------------------------------
+   Charts data (estimated / illustrative)
+   ------------------------------------------------*/
+const formats = [
+  {name:'Reels/Shorts', val:92},
+  {name:'Carrousels', val:60},
+  {name:'Lives', val:42},
+  {name:'Text posts', val:26},
+  {name:'YouTube long', val:58}
+];
+
+const engageQuality = [
+  {name:'Reels', engage:92, quality:38},
+  {name:'Carrousels', engage:60, quality:70},
+  {name:'Lives', engage:42, quality:58},
+  {name:'Text', engage:26, quality:45},
+  {name:'YT long', engage:58, quality:86}
+];
+
+const truthSample = {true:46, false:36, nuance:18};
+
+/* ------------------------------------------------
+   Draw reach bar chart
+   ------------------------------------------------*/
+(function drawReach(){
+  const svg = el('#svgReach');
+  const w = 520, h = 220, left = 40, bottom = 200;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const maxVal = Math.max(...formats.map(f=>f.val));
+  const barW = 60;
+  formats.forEach((f,i)=>{
+    const x = left + i*(barW + 18);
+    const hgt = (f.val / maxVal) * 120;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x', x);
+    rect.setAttribute('y', bottom);
+    rect.setAttribute('width', barW);
+    rect.setAttribute('height', 0);
+    rect.setAttribute('rx',8);
+    rect.setAttribute('fill','url(#g'+i+')');
+    // defs gradient
+    const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+    const lg = document.createElementNS('http://www.w3.org/2000/svg','linearGradient');
+    lg.setAttribute('id','g'+i);
+    const s1 = document.createElementNS('http://www.w3.org/2000/svg','stop'); s1.setAttribute('offset','0'); s1.setAttribute('stop-color','#ff7f7f');
+    const s2 = document.createElementNS('http://www.w3.org/2000/svg','stop'); s2.setAttribute('offset','1'); s2.setAttribute('stop-color','#8b0000');
+    lg.appendChild(s1); lg.appendChild(s2);
+    defs.appendChild(lg);
+    svg.appendChild(defs);
+    svg.appendChild(rect);
+
+    const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x', x + barW/2);
+    label.setAttribute('y', bottom + 14);
+    label.setAttribute('fill','#bdbfc0');
+    label.setAttribute('font-size','11');
+    label.setAttribute('text-anchor','middle');
+    label.textContent = f.name;
+    svg.appendChild(label);
+
+    const vtxt = document.createElementNS('http://www.w3.org/2000/svg','text');
+    vtxt.setAttribute('x', x + barW/2);
+    vtxt.setAttribute('y', bottom - 6);
+    vtxt.setAttribute('fill','#fff');
+    vtxt.setAttribute('font-size','12');
+    vtxt.setAttribute('text-anchor','middle');
+    vtxt.textContent = '0%';
+    svg.appendChild(vtxt);
+
+    // animate
+    setTimeout(()=>{
+      rect.animate([{height:0, y:bottom},{height:hgt, y:bottom - hgt}], {duration:800, fill:'forwards', easing:'cubic-bezier(.2,.9,.2,1)'});
+      let cur = 0; const target = f.val; const step = Math.max(1, Math.round(target/25));
+      const itv = setInterval(()=>{ cur+=step; if(cur>=target){cur=target; clearInterval(itv);} vtxt.textContent = cur + '%'; }, 20);
+    }, i*140);
+  });
+})();
+
+/* ------------------------------------------------
+   Draw engagement vs quality columns
+   ------------------------------------------------*/
+(function drawQuality(){
+  const svg = el('#svgQuality');
+  const w = 320, h = 220, baseY = 180;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const maxVal = Math.max(...engageQuality.flatMap(d=>[d.engage,d.quality]));
+  const barW = 18, gap = 28;
+  engageQuality.forEach((d,i)=>{
+    const x = 20 + i*(barW*3 + gap);
+    const hE = (d.engage / maxVal) * 120;
+    const hQ = (d.quality / maxVal) * 120;
+    const rectE = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rectE.setAttribute('x', x);
+    rectE.setAttribute('y', baseY);
+    rectE.setAttribute('width', barW);
+    rectE.setAttribute('height', 0);
+    rectE.setAttribute('fill','#ff7f7f');
+    rectE.setAttribute('rx',4);
+    svg.appendChild(rectE);
+    const rectQ = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rectQ.setAttribute('x', x + barW + 6);
+    rectQ.setAttribute('y', baseY);
+    rectQ.setAttribute('width', barW);
+    rectQ.setAttribute('height', 0);
+    rectQ.setAttribute('fill','#d4af37');
+    rectQ.setAttribute('rx',4);
+    svg.appendChild(rectQ);
+    const lab = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lab.setAttribute('x', x + barW + 6);
+    lab.setAttribute('y', baseY + 14);
+    lab.setAttribute('fill','#bdbfc0');
+    lab.setAttribute('font-size','11');
+    lab.setAttribute('text-anchor','middle');
+    lab.textContent = d.name;
+    svg.appendChild(lab);
+    setTimeout(()=>{
+      rectE.animate([{height:0,y:baseY},{height:hE,y:baseY - hE}],{duration:700,fill:'forwards',easing:'cubic-bezier(.2,.9,.2,1)'});
+      rectQ.animate([{height:0,y:baseY},{height:hQ,y:baseY - hQ}],{duration:700,fill:'forwards',easing:'cubic-bezier(.2,.9,.2,1)'});
+    }, i*140);
+  });
+})();
+
+/* ------------------------------------------------
+   Draw truth pie
+   ------------------------------------------------*/
+(function drawTruth(){
+  const svg = el('#svgTruth');
+  const w = 180, h = 180;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('transform','translate(90,90)');
+  svg.appendChild(g);
+  const total = truthSample.true + truthSample.false + truthSample.nuance;
+  const slices = [
+    {val: truthSample.true, color:'#d4af37'},
+    {val: truthSample.false, color:'#ff7f7f'},
+    {val: truthSample.nuance, color:'#8be16b'}
+  ];
+  let angle = -90;
+  const r = 68;
+  slices.forEach(s=>{
+    const portion = s.val/total;
+    const end = angle + portion*360;
+    const large = portion > 0.5 ? 1 : 0;
+    const x1 = Math.cos(angle*Math.PI/180)*r, y1 = Math.sin(angle*Math.PI/180)*r;
+    const x2 = Math.cos(end*Math.PI/180)*r, y2 = Math.sin(end*Math.PI/180)*r;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const d = `M 0 0 L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
+    path.setAttribute('d', d);
+    path.setAttribute('fill', s.color);
+    g.appendChild(path);
+    angle = end;
+  });
+  const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+  txt.setAttribute('x','0'); txt.setAttribute('y','6'); txt.setAttribute('fill','#071018'); txt.setAttribute('font-size','12'); txt.setAttribute('font-weight','800'); txt.setAttribute('text-anchor','middle');
+  txt.textContent = `${truthSample.true}% vrai (est.)`;
+  g.appendChild(txt);
+})();
+
+/* ------------------------------------------------
+   QUIZ - questions & rendering
+   ------------------------------------------------*/
+const quizQ = [
+  {q:"Le HIIT fait-il perdre la graisse abdominale uniquement ?", a:["Oui","Non"], correct:1, exp:"La perte est globale. HIIT augmente la dépense, pas le ciblage."},
+  {q:"La protéine post-workout est essentielle pour tous ?", a:["Oui","Non"], correct:1, exp:"Utile si tu n'as pas de repas protéiné proche, sinon l'apport total journalier compte plus."},
+  {q:"La surcharge progressive est la clé de la prise de muscle ?", a:["Vrai","Faux"], correct:0, exp:"Vrai — tension mécanique et progression sont primordiales."},
+  {q:"Les brûleurs sont prioritaires pour prendre du muscle ?", a:["Oui","Non"], correct:1, exp:"Non — alimentation & entraînement sont priorités. Les brûleurs sont accessoires."},
+  {q:"Le sommeil n'affecte pas la récupération", a:["Vrai","Faux"], correct:1, exp:"Faux — le sommeil est central pour la récupération et la synthèse."}
+];
+
+function renderQuiz(){
+  const area = el('#quizArea'); area.innerHTML = '';
+  quizQ.forEach((it,idx)=>{
+    const q = document.createElement('div'); q.className = 'question';
+    q.innerHTML = `<div class="qtext">${idx+1}. ${it.q}</div><div class="answers" data-idx="${idx}">${it.a.map((opt,i)=>`<button class="ans-btn" data-choice="${i}">${opt}</button>`).join('')}</div><div class="small explanation" style="display:none;margin-top:6px"></div>`;
+    area.appendChild(q);
+  });
+}
+renderQuiz();
+
+el('#quizArea').addEventListener('click', (e)=>{
+  if(!e.target.matches('.ans-btn')) return;
+  const btn = e.target; const parent = btn.parentElement; const idx = Number(parent.dataset.idx);
+  parent.querySelectorAll('.ans-btn').forEach(b=>b.classList.remove('correct','wrong'));
+  const choice = Number(btn.dataset.choice);
+  const ok = choice === quizQ[idx].correct;
+  if(ok) btn.classList.add('correct'); else { btn.classList.add('wrong'); const corr = parent.querySelector(`.ans-btn[data-choice="${quizQ[idx].correct}"]`); if(corr) corr.classList.add('correct'); }
+  const expl = parent.parentElement.querySelector('.explanation');
+  expl.style.display = 'block'; expl.textContent = quizQ[idx].exp;
+});
+
+el('#submitQuiz').addEventListener('click', ()=>{
+  const answers = els('#quizArea .answers');
+  let score = 0;
+  answers.forEach((a,idx)=>{
+    const user = Array.from(a.querySelectorAll('.ans-btn')).find(b=>b.classList.contains('correct') || b.classList.contains('wrong'));
+    if(user && user.classList.contains('correct')) score++;
+  });
+  const pct = Math.round(score / quizQ.length * 100);
+  let msg = pct === 100 ? 'Parfait. Tu retiens tout.' : pct >= 60 ? 'Bien. Revoit quelques explications.' : 'Lis le chapitre encore une fois.';
+  el('#quizResult').innerHTML = `<strong>Score :</strong> ${score}/${quizQ.length} — ${pct}% — ${msg}`;
+});
+el('#resetQuiz').addEventListener('click', ()=>{ renderQuiz(); el('#quizResult').textContent=''; });
+
+/* ------------------------------------------------
+   MINI-PLAN FROM STATE - sidebar tool
+   ------------------------------------------------*/
+function stateToPlan(mot, fat, eng){
+  // mot, fat, eng in 0-10
+  // heuristics:
+  if(fat >= 7){
+    return {
+      title: 'Récupération active (20–30 min)',
+      body: [
+        'Mobilité globale 10 min (hanches, thorax, épaules)',
+        'Cardio léger 10–15 min (marche, vélo)',
+        'Respiration & cohérence 5–10 min',
+        'Pas de charges maximales'
+      ]
+    };
+  }
+  if(mot >= 7 && eng >= 7){
+    return {
+      title: 'Séance complète (45–60 min) — Pousse un peu',
+      body: [
+        'Échauffement 10 min',
+        '3 mouvements composés : 4x6–8',
+        'Supersets d’accessoires 3x10',
+        'Cooldown & foam-roll 8 min'
+      ]
+    };
+  }
+  if(mot <=4 && eng >=6){
+    return {
+      title: 'Séance courte technique (25–35 min)',
+      body: [
+        'Activation 6 min',
+        'Technique & tempo : 3x6 tempo contrôlé',
+        '2 exercices d’accessoires légers',
+        'Respiration & stabilité 6 min'
+      ]
+    };
+  }
+  if(eng <=4){
+    return {
+      title: 'Séance douce / cardio récup (20–30 min)',
+      body: [
+        'Cardio modéré 20–25 min',
+        'Travail de mobilité 10 min',
+        'Prévois sieste ou sommeil tôt'
+      ]
+    };
+  }
+  return {
+    title: 'Séance standard 40–50 min',
+    body: ['Échauffement 8–10 min','Full-body 3–4 mouvements','Accessory 2–3 exercices','Cooldown & stretching']
+  };
+}
+
+el('#applyState').addEventListener('click', ()=>{
+  const mot = Number(el('#mMot').value), fat = Number(el('#mFat').value), eng = Number(el('#mEng').value);
+  el('#mMotVal').textContent = `${mot} / 10`; el('#mFatVal').textContent = `${fat} / 10`; el('#mEngVal').textContent = `${eng} / 10`;
+  const plan = stateToPlan(mot,fat,eng);
+  const container = el('#miniPlanBody');
+  container.innerHTML = `<strong>${plan.title}</strong><ul>${plan.body.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+});
+
+/* reset state */
+el('#resetState').addEventListener('click', ()=>{
+  el('#mMot').value=6; el('#mFat').value=3; el('#mEng').value=7;
+  el('#mMotVal').textContent='6 / 10'; el('#mFatVal').textContent='3 / 10'; el('#mEngVal').textContent='7 / 10';
+  el('#miniPlanBody').textContent = 'Aucun plan généré — renseigne l\'état et clique "Générer".';
+});
+
+/* ------------------------------------------------
+   Tools: copy script / export CSV / PNG stub
+   ------------------------------------------------*/
+el('#copyScript').addEventListener('click', ()=>{
+  const script = [
+    'Script court pour Reels — Instant Eats',
+    'Hook (0–3s): "Arrête de croire ces 3 mensonges sur la muscu..."',
+    'Main (3–30s): Démonte 1 mythe avec preuve simple, visuel de charge',
+    'Call to action (30–45s): "Pour la version longue et plan 12 semaines, link in bio."'
+  ].join('\\n');
+  navigator.clipboard && navigator.clipboard.writeText(script).then(()=>alert('Script copié'), ()=>alert('Impossible de copier'));
+});
+
+el('#downloadCSV').addEventListener('click', ()=>{
+  const rows = [['Format','Reach%','Engagement%','Qualité%'], ...formats.map((f,i)=>[f.name,f.val,engageQuality[i].engage,engageQuality[i].quality])];
+  const csv = rows.map(r=>r.join(';')).join('\\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='data_tendances.csv'; a.click(); URL.revokeObjectURL(a.href);
+});
+
+el('#exportPNG').addEventListener('click', ()=>{
+  alert('Export PNG : fonctionnalité client limitée. Si tu veux les PNG, je peux générer un package et te fournir les images séparément.');
+});
+
+/* ------------------------------------------------
+   Accessibility / keyboard shortcuts
+   ------------------------------------------------*/
+document.addEventListener('keydown', (e)=>{
+  if(e.key === '1') els('.nav button')[0].click();
+  if(e.key === '2') els('.nav button')[1].click();
+  if(e.key === '3') els('.nav button')[2].click();
+  if(e.key === '4') els('.nav button')[3].click();
+});
+
+/* ------------------------------------------------
+   Done
+   ------------------------------------------------*/
+console.log('Chapitre 3 chargé — Rouge / Noir / Or. Lis, applique, et arrête de croire les miracles.');
+</script>
+</body>
+</html>
